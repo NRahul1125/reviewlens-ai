@@ -152,14 +152,14 @@ footer a{color:#2F5D50;text-decoration:none;font-weight:700}
 <a href="https://github.com/NRahul1125" target="_blank">GitHub</a> · <a href="https://linkedin.com/in/nakidi-rahul" target="_blank">LinkedIn</a></footer>
 
 <script>
-const POS=["good","great","excellent","amazing","love","perfect","fast","happy","best","awesome","bom","otimo","excelente","perfeito","adorei","rapido","recomendo","maravilhoso"];
-const NEG=["bad","worst","late","delay","damaged","broken","wrong","refund","never","poor","terrible","ruim","atras","quebrad","defeito","errado","reembolso","demora","pessimo","nao chegou","não chegou"];
-const TOPICS={"Late / not delivered":["late","delay","not arrived","atras","demora","nao chegou","não chegou","entrega","prazo"],
-"Product quality / damaged":["damaged","broken","quality","quebrad","defeito","danific","nao funciona","não funciona"],
-"Wrong / missing item":["wrong","missing","different","errado","diferente","faltando","incompleto"],
-"Refund / cancellation":["refund","cancel","reembolso","estorno","devolu"],
-"Price / freight":["price","expensive","freight","frete","caro","preco","preço"],
-"Support / no response":["support","response","atendimento","resposta","contato"]};
+const POS=["good","great","excellent","amazing","love","perfect","fast","happy","best","awesome","bom","otimo","excelente","perfeito","adorei","rapido","recomendo","maravilhoso","accha","acha hai","badhiya","shandar","bagundi","bavundi","chaala bagundi","nalla irukku","nalla","aramai","chennagide","nannayi","kollam","changla","bhalo","super undi"];
+const NEG=["bad","worst","late","delay","damaged","broken","wrong","refund","never","poor","terrible","ruim","atras","quebrad","defeito","errado","reembolso","demora","pessimo","nao chegou","não chegou","kharab","bura","bekar","ghatiya","nahi aaya","bagoledu","baledu","chetta","raledu","mosam","kevalam","varala","chenagilla","bandilla","vannilla","vait"];
+const TOPICS={"Late / not delivered":["late","delay","not arrived","atras","demora","nao chegou","não chegou","entrega","prazo","nahi aaya","late hai","raledu","inka raledu","varala","innum varala","bandilla","vannilla"],
+"Product quality / damaged":["damaged","broken","quality","quebrad","defeito","danific","nao funciona","não funciona","kharab","bagoledu","baledu","mosam","chenagilla"],
+"Wrong / missing item":["wrong","missing","different","errado","diferente","faltando","incompleto","galat","tappu","thappu","thappana"],
+"Refund / cancellation":["refund","cancel","reembolso","estorno","devolu","paisa wapas","dabbulu vapas","panam thirumba","hana vapas","paisa thirichu"],
+"Price / freight":["price","expensive","freight","frete","caro","preco","preço","mehenga","ekkuva","adhigam","jaasti"],
+"Support / no response":["support","response","atendimento","resposta","contato","jawab nahi","samadhanam ledu","badhil illa","no reply"]};
 function parseCSV(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
 if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
 else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!='\r')cur+=c}
