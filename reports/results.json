@@ -1,0 +1,16 @@
+{
+  "delivered_orders_with_review": 95832,
+  "text_reviews_analysed": 40279,
+  "sentiment_counts": {
+    "positive": 75642,
+    "negative": 12273,
+    "neutral": 7917
+  },
+  "sentiment_model_accuracy": 0.9316,
+  "sentiment_model_f1": 0.953,
+  "risk_model_auc": 0.7453,
+  "top_decile_flagged_low_review_pct": 52.5,
+  "low_reviews_captured_in_top_decile_pct": 41.0,
+  "pipeline_seconds": 25.6,
+  "manual_baseline_hours_at_30s_per_review": 335.7
+}

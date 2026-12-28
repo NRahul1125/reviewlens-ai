@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewLens AI — Know Why Customers Are Unhappy</title>
+<meta name="description" content="Free AI tool for everyone. Upload customer reviews, instantly see sentiment, top complaints and what to fix first.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#F6F4EF;color:#202124;font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:24px;padding-right:24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;border-bottom:1px solid #E1DCD0}
+.logo{font-size:20px;font-weight:700}.logo span{color:#2F5D50}
+.navlinks a{color:#5F6368;text-decoration:none;margin-left:24px;font-size:14px;font-family:Arial,sans-serif}
+.navlinks a:hover{color:#2F5D50;text-decoration:underline}
+.hero{padding-top:64px;padding-bottom:8px}
+.badge{font-family:Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;color:#2F5D50;text-transform:uppercase}
+h1{font-size:56px;line-height:1.12;letter-spacing:-.02em;margin:16px 0;font-weight:500;color:#1A1D21}
+h1 .grad{color:#2F5D50;font-style:italic}
+.hero p{font-family:Arial,sans-serif;font-size:17px;color:#5F6368;line-height:1.7;max-width:680px;margin:0}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid #E1DCD0;border-bottom:1px solid #E1DCD0}
+.proof div{padding:20px 20px 20px 0}
+.proof b{font-size:16px;display:block;margin-bottom:4px}
+.proof span{font-family:Arial,sans-serif;color:#80868B;font-size:13px;line-height:1.5;display:block}
+main{padding-top:32px;padding-bottom:64px}
+.card{background:#fff;border:1px solid #E1DCD0;border-radius:10px;padding:28px;margin-bottom:16px}
+.upload{border:1.5px dashed #B8B2A6;padding:36px;background:#FFFFFF;transition:.2s}
+.upload.drag{border-color:#2F5D50;background:#EAF2EE}
+.upload h2{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:500}
+.upload p{font-family:Arial,sans-serif;font-size:15px;color:#5F6368;line-height:1.65;margin:0 0 20px}
+.btn{background:#2F5D50;color:#fff;border:0;padding:13px 26px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin:0 8px 0 0;font-family:Arial,sans-serif}
+.btn:hover{background:#24473D}.btn.alt{background:#fff;color:#2F5D50;border:1.5px solid #2F5D50}
+#statusMsg{color:#2F5D50;font-weight:700;font-family:Arial,sans-serif;font-size:14px;margin:16px 0 0;min-height:20px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:16px}
+.kpis .card{margin-bottom:0;padding:20px}
+.kpi b{font-size:30px;line-height:1.2;display:block;font-weight:500;margin-top:6px}
+.kpi span{font-family:Arial,sans-serif;color:#80868B;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.grid .card{margin-bottom:16px}
+h2.sec{font-size:21px;line-height:1.35;margin:0 0 6px;font-weight:500}
+.sub{font-family:Arial,sans-serif;color:#80868B;margin:0 0 20px;font-size:13.5px;line-height:1.55}
+.row{display:grid;grid-template-columns:200px 1fr 56px;gap:16px;align-items:center;margin:16px 0;font-size:14px;font-family:Arial,sans-serif}
+.track{height:10px;background:#ECE8DD;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;transition:width .8s ease}
+.insight{background:#EAF2EE;border-color:#C4DAD1;border-left:4px solid #2F5D50}
+.insight p{font-family:Arial,sans-serif;font-size:16px;line-height:1.7;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #ECE8DD;font-size:14px;line-height:1.55;color:#3C4043;vertical-align:top}
+th{color:#80868B;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.how-title{font-size:30px;line-height:1.3;text-align:left;margin:48px 0 20px;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps .card{margin-bottom:0}
+.step b.num{font-size:13px;color:#2F5D50;font-family:Arial,sans-serif;letter-spacing:.12em}
+.step h3{margin:12px 0 8px;font-weight:500;font-size:19px;line-height:1.35}
+.step p{font-family:Arial,sans-serif;color:#5F6368;line-height:1.65;margin:0;font-size:14.5px}
+.hidden{display:none}
+#sample-results{display:none}
+#sample-results:target{display:block}
+a.btn{display:inline-block;text-decoration:none}.donutwrap{display:flex;align-items:center;gap:24px}
+.legend div{margin:12px 0;font-size:14px;font-family:Arial,sans-serif}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:9px}
+footer{color:#80868B;padding-top:24px;padding-bottom:40px;font-size:13.5px;font-family:Arial,sans-serif;border-top:1px solid #E1DCD0;line-height:1.7}
+footer a{color:#2F5D50;text-decoration:none;font-weight:700}
+@media(max-width:900px){
+ .kpis,.grid,.steps,.proof{grid-template-columns:1fr}
+ .row{grid-template-columns:135px 1fr 48px}.navlinks{display:none}
+ h1{font-size:40px}.hero{padding-top:44px}.proof div{padding:16px 0}
+ .upload,.card{padding:24px}.btn{margin-bottom:8px}
+}
+</style></head><body>
+<nav class="wrap"><div class="logo">Review<span>Lens AI</span></div>
+<div class="navlinks"><a href="#try">Try it</a><a href="#how">How it works</a><a href="https://github.com/NRahul1125" target="_blank">GitHub</a><a href="https://linkedin.com/in/nakidi-rahul" target="_blank">LinkedIn</a></div></nav>
+
+<section class="hero wrap">
+<div class="badge">FREE · NO SIGN-UP · FOR EVERYONE</div>
+<h1>Know why customers<br><span class="grad">are unhappy. In seconds.</span></h1>
+<p>Shop, restaurant, app, hotel, seller — anyone with customer reviews. Upload them, AI reads everything and tells you exactly what to fix first. No data skills needed.</p>
+<div class="proof">
+<div><b>Sellers</b><span>Find delivery & quality issues</span></div>
+<div><b>Restaurants</b><span>See food & service complaints</span></div>
+<div><b>Apps</b><span>Spot bugs users hate</span></div>
+<div><b>Hotels</b><span>Fix guest experience fast</span></div>
+</div>
+</section>
+
+<main class="wrap">
+<section class="card upload" id="try">
+<h2>Drop your reviews here</h2>
+<p>One CSV file. That's it. AI does the rest — sentiment, complaints, dashboard.</p>
+<input type="file" id="file" accept=".csv" class="hidden">
+<button class="btn" onclick="document.getElementById('file').click()">Upload Reviews CSV</button>
+<a class="btn alt" href="#sample-results">Try Sample Reviews</a>
+<p id="statusMsg"></p>
+</section>
+
+
+<div id="sample-results">
+<section class="kpis">
+<div class="card kpi"><span>Reviews Analysed</span><b>10</b></div>
+<div class="card kpi"><span>Positive</span><b style="color:#2E7D5B">40%</b></div>
+<div class="card kpi"><span>Negative</span><b style="color:#B42318">50%</b></div>
+<div class="card kpi"><span>Avg Rating</span><b>2.90 ★</b></div>
+<div class="card kpi"><span>Top Complaint</span><b style="font-size:18px;line-height:1.4">Late / not delivered</b></div>
+</section>
+<section class="card insight"><h2 class="sec">AI Insight</h2>
+<p>Top complaint is "Late / not delivered" — 2 of 5 negative reviews (40%). Fix delivery first for biggest customer impact. Manual reading would take 5 minutes for 10 reviews; AI finished instantly. Upload your own CSV to analyse thousands the same way.</p></section>
+<div class="grid">
+<section class="card"><h2 class="sec">Complaint Topics</h2><p class="sub">Grouped automatically from negative reviews — fix the top one first</p>
+<div class="row"><span>Late / not delivered</span><div class="track"><div class="fill" style="width:100%;background:#2F5D50"></div></div><b>2</b></div>
+<div class="row"><span>Product quality / damaged</span><div class="track"><div class="fill" style="width:100%;background:#2F5D50"></div></div><b>2</b></div>
+<div class="row"><span>Refund / cancellation</span><div class="track"><div class="fill" style="width:100%;background:#2F5D50"></div></div><b>2</b></div>
+<div class="row"><span>Wrong / missing item</span><div class="track"><div class="fill" style="width:50%;background:#2F5D50"></div></div><b>1</b></div>
+<div class="row"><span>Support / no response</span><div class="track"><div class="fill" style="width:50%;background:#2F5D50"></div></div><b>1</b></div>
+<div class="row"><span>Price / freight</span><div class="track"><div class="fill" style="width:0%;background:#2F5D50"></div></div><b>0</b></div>
+</section>
+<section class="card"><h2 class="sec">Sentiment Split</h2><p class="sub">Every review classified by AI</p>
+<div class="row"><span>Positive</span><div class="track"><div class="fill" style="width:40%;background:#2E7D5B"></div></div><b>40%</b></div>
+<div class="row"><span>Neutral</span><div class="track"><div class="fill" style="width:10%;background:#B54708"></div></div><b>10%</b></div>
+<div class="row"><span>Negative</span><div class="track"><div class="fill" style="width:50%;background:#B42318"></div></div><b>50%</b></div>
+</section>
+</div>
+<section class="card"><h2 class="sec">Most Negative Reviews</h2><p class="sub">Act on these customers first</p>
+<table><tr><th>Rating</th><th>Review</th></tr>
+<tr><td>1 ★</td><td>Produto nao chegou, entrega muito atrasada, pessimo</td></tr>
+<tr><td>1 ★</td><td>Veio quebrado, defeito, qualidade ruim</td></tr>
+<tr><td>1 ★</td><td>Produto errado, diferente do pedido, quero reembolso</td></tr>
+<tr><td>1 ★</td><td>Nao chegou ate hoje, atendimento sem resposta</td></tr>
+<tr><td>2 ★</td><td>Defeito no produto, nao funciona, quero devolucao</td></tr>
+</table></section>
+</div>
+<div id="results" class="hidden">
+<section class="kpis">
+<div class="card kpi"><span>Reviews Analysed</span><b id="kTotal">-</b></div>
+<div class="card kpi"><span>Positive</span><b id="kPos" style="color:#2E7D5B">-</b></div>
+<div class="card kpi"><span>Negative</span><b id="kNeg" style="color:#B42318">-</b></div>
+<div class="card kpi"><span>Avg Rating</span><b id="kAvg">-</b></div>
+<div class="card kpi"><span>Top Complaint</span><b id="kTop" style="font-size:18px;line-height:1.4">-</b></div>
+</section>
+<section class="card insight"><h2 class="sec">AI Insight</h2><p id="insight"></p></section>
+<div class="grid">
+<section class="card"><h2 class="sec">Complaint Topics</h2><p class="sub">Grouped automatically from negative reviews — fix the top one first</p><div id="topics"></div></section>
+<section class="card"><h2 class="sec">Sentiment Split</h2><p class="sub">Every review classified by AI</p>
+<div class="donutwrap"><svg width="170" height="170" viewBox="0 0 170 170" id="donut"></svg><div class="legend" id="legend"></div></div></section>
+</div>
+<section class="card"><h2 class="sec">Most Negative Reviews</h2><p class="sub">Act on these customers first</p><table id="negTable"></table></section>
+</div>
+
+<section id="how"><h2 class="how-title">How it works</h2>
+<div class="steps">
+<div class="card step"><b class="num">01</b><h3>Upload</h3><p>Export reviews from Google, Amazon, your shop or app into a CSV. No file? Try the sample.</p></div>
+<div class="card step"><b class="num">02</b><h3>AI Analyses</h3><p>AI reads every review, marks happy or unhappy, and groups complaints like delivery, quality, refund, support.</p></div>
+<div class="card step"><b class="num">03</b><h3>Decide Faster</h3><p>See your #1 problem first, with charts and the worst reviews to act on. Hours of reading becomes seconds.</p></div>
+</div></section>
+</main>
+<footer class="wrap">Made with by <b>Nakidi Rahul</b> — free for everyone<br>
+<a href="https://github.com/NRahul1125" target="_blank">GitHub</a> · <a href="https://linkedin.com/in/nakidi-rahul" target="_blank">LinkedIn</a></footer>
+
+<script>
+const POS=["good","great","excellent","amazing","love","perfect","fast","happy","best","awesome","bom","otimo","excelente","perfeito","adorei","rapido","recomendo","maravilhoso"];
+const NEG=["bad","worst","late","delay","damaged","broken","wrong","refund","never","poor","terrible","ruim","atras","quebrad","defeito","errado","reembolso","demora","pessimo","nao chegou","não chegou"];
+const TOPICS={"Late / not delivered":["late","delay","not arrived","atras","demora","nao chegou","não chegou","entrega","prazo"],
+"Product quality / damaged":["damaged","broken","quality","quebrad","defeito","danific","nao funciona","não funciona"],
+"Wrong / missing item":["wrong","missing","different","errado","diferente","faltando","incompleto"],
+"Refund / cancellation":["refund","cancel","reembolso","estorno","devolu"],
+"Price / freight":["price","expensive","freight","frete","caro","preco","preço"],
+"Support / no response":["support","response","atendimento","resposta","contato"]};
+function parseCSV(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
+else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!='\r')cur+=c}
+if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function countUp(el,target,suffix=''){let n=0;const step=Math.max(1,target/40);const iv=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(iv)}el.textContent=Math.round(n).toLocaleString()+suffix},25)}
+function analyse(records){
+ const texts=records.map(r=>r.text).filter(Boolean);
+ let pos=0,neg=0,neu=0;const topicCount={};Object.keys(TOPICS).forEach(k=>topicCount[k]=0);
+ const scored=records.map(r=>{const t=(r.text||'').toLowerCase();let s=0;
+  POS.forEach(w=>{if(t.includes(w))s++});NEG.forEach(w=>{if(t.includes(w))s--});
+  let label=s>0?'positive':s<0?'negative':'neutral';
+  if(r.rating){if(r.rating>=4)label='positive';else if(r.rating<=2)label='negative';else label='neutral'}
+  if(label=='positive')pos++;else if(label=='negative'){neg++;
+   Object.entries(TOPICS).forEach(([k,ws])=>{if(ws.some(w=>t.includes(w)))topicCount[k]++})}
+  else neu++;return {...r,label,score:s}});
+ const ratings=records.map(r=>r.rating).filter(x=>x);
+ const top=Object.entries(topicCount).sort((a,b)=>b[1]-a[1])[0];
+ document.getElementById('results').classList.remove('hidden');
+ countUp(document.getElementById('kTotal'),texts.length);countUp(document.getElementById('kPos'),Math.round(pos/texts.length*100),'%');countUp(document.getElementById('kNeg'),Math.round(neg/texts.length*100),'%');
+ document.getElementById('kAvg').textContent=ratings.length?(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(2)+' ★':'—';
+ document.getElementById('kTop').textContent=top&&top[1]?top[0]:'None found';
+ document.getElementById('insight').textContent=top&&top[1]?`Top complaint is "${top[0]}" — ${top[1].toLocaleString()} negative reviews (${Math.round(top[1]/Math.max(neg,1)*100)}% of all negatives). Fix this first for biggest customer impact. Manual reading at 30 seconds per review would take ${(texts.length*30/3600).toFixed(1)} hours; AI finished instantly.`:'No major complaint topic detected in these reviews.';
+ const mx=Math.max(...Object.values(topicCount),1);
+ document.getElementById('topics').innerHTML=Object.entries(topicCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+  `<div class="row"><span>${k}</span><div class="track"><div class="fill" style="width:${v/mx*100}%;background:#2F5D50"></div></div><b>${v.toLocaleString()}</b></div>`).join('');
+ const parts=[['Positive',pos,'#2E7D5B'],['Neutral',neu,'#B54708'],['Negative',neg,'#B42318']];
+ let acc=0;const C=2*Math.PI*64;
+ document.getElementById('donut').innerHTML=parts.map(([k,v,c])=>{const frac=v/texts.length;const el=`<circle cx="85" cy="85" r="64" fill="none" stroke="${c}" stroke-width="26" stroke-dasharray="${frac*C} ${C}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 85 85)"/>`;acc+=frac;return el}).join('');
+ document.getElementById('legend').innerHTML=parts.map(([k,v,c])=>`<div><span class="dot" style="background:${c}"></span>${k} — <b>${Math.round(v/texts.length*100)}%</b> (${v.toLocaleString()})</div>`).join('');
+ const worst=scored.filter(r=>r.label=='negative').sort((a,b)=>a.score-b.score).slice(0,8);
+ document.getElementById('negTable').innerHTML='<tr><th>Rating</th><th>Review</th></tr>'+worst.map(r=>`<tr><td>${r.rating?r.rating+' ★':'—'}</td><td>${r.text.slice(0,190)}</td></tr>`).join('');
+ document.getElementById('statusMsg').textContent=`Analysed ${texts.length.toLocaleString()} reviews instantly.`;
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+function handleFile(f){if(!f)return;document.getElementById('statusMsg').textContent='Analysing '+f.name+'...';
+ f.text().then(t=>{const rows=parseCSV(t);const head=rows[0].map(h=>h.trim().toLowerCase());
+  const ti=head.findIndex(h=>['review','review_comment_message','text','comment','review_text'].includes(h));
+  const ri=head.findIndex(h=>['review_score','rating','score','stars'].includes(h));
+  if(ti<0){document.getElementById('statusMsg').textContent='No review text column found. Name it review / text / comment.';return}
+  analyse(rows.slice(1).map(r=>({text:(r[ti]||'').trim(),rating:ri>=0?parseFloat(r[ri]):null})).filter(r=>r.text));});}
+document.getElementById('file').addEventListener('change',e=>handleFile(e.target.files[0]));
+const drop=document.getElementById('try');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+document.getElementById('sampleBtn').addEventListener('click',()=>analyse([
+ {text:'Produto nao chegou, entrega muito atrasada, pessimo',rating:1},
+ {text:'Excelente produto, entrega rapido, recomendo',rating:5},
+ {text:'Veio quebrado, defeito, qualidade ruim',rating:1},
+ {text:'Muito bom, perfeito, adorei',rating:5},
+ {text:'Produto errado, diferente do pedido, quero reembolso',rating:1},
+ {text:'Bom produto mas frete caro e demora na entrega',rating:3},
+ {text:'Otimo, chegou rapido, excelente qualidade',rating:5},
+ {text:'Nao chegou ate hoje, atendimento sem resposta',rating:1},
+ {text:'Perfeito, maravilhoso, recomendo muito',rating:5},
+ {text:'Defeito no produto, nao funciona, quero devolucao',rating:2}]));
+</script></body></html>
