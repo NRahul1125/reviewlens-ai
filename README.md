@@ -5,7 +5,7 @@
 Free tool for everyone — sellers, restaurants, apps, hotels, anyone with customer reviews.
 Upload a reviews CSV and AI instantly shows sentiment, top complaint topics, an insight, and the worst reviews to act on first. No sign-up, no data skills needed.
 
-**Live site:** https://reviewlens-ai.vercel.app/
+**Live site:** https://reviewlens-ai-two.vercel.app/
 
 ## How it works
 1. Upload any reviews CSV (text column: `review` / `text` / `comment`, optional `rating`), or try the sample.
