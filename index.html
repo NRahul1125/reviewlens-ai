@@ -101,7 +101,7 @@ footer a{color:#2F5D50;text-decoration:none;font-weight:700}
 <section class="card insight"><h2 class="sec">AI Insight</h2>
 <p>Top complaint is "Late / not delivered" — 2 of 5 negative reviews (40%). Fix delivery first for biggest customer impact. Manual reading would take 5 minutes for 10 reviews; AI finished instantly. Upload your own CSV to analyse thousands the same way.</p></section>
 <div class="grid">
-<section class="card"><h2 class="sec">Complaint Topics</h2><p class="sub">Grouped automatically from negative reviews — fix the top one first</p>
+<section class="card"><h2 class="sec">Complaint Topics</h2><p class="sub">Grouped automatically from negative reviews — one review can count in more than one topic</p>
 <div class="row"><span>Late / not delivered</span><div class="track"><div class="fill" style="width:100%;background:#2F5D50"></div></div><b>2</b></div>
 <div class="row"><span>Product quality / damaged</span><div class="track"><div class="fill" style="width:100%;background:#2F5D50"></div></div><b>2</b></div>
 <div class="row"><span>Refund / cancellation</span><div class="track"><div class="fill" style="width:100%;background:#2F5D50"></div></div><b>2</b></div>
@@ -134,7 +134,7 @@ footer a{color:#2F5D50;text-decoration:none;font-weight:700}
 </section>
 <section class="card insight"><h2 class="sec">AI Insight</h2><p id="insight"></p></section>
 <div class="grid">
-<section class="card"><h2 class="sec">Complaint Topics</h2><p class="sub">Grouped automatically from negative reviews — fix the top one first</p><div id="topics"></div></section>
+<section class="card"><h2 class="sec">Complaint Topics</h2><p class="sub">Grouped automatically from negative reviews — one review can count in more than one topic</p><div id="topics"></div></section>
 <section class="card"><h2 class="sec">Sentiment Split</h2><p class="sub">Every review classified by AI</p>
 <div class="donutwrap"><svg width="170" height="170" viewBox="0 0 170 170" id="donut"></svg><div class="legend" id="legend"></div></div></section>
 </div>
@@ -152,12 +152,12 @@ footer a{color:#2F5D50;text-decoration:none;font-weight:700}
 <a href="https://github.com/NRahul1125" target="_blank">GitHub</a> · <a href="https://linkedin.com/in/nakidi-rahul" target="_blank">LinkedIn</a></footer>
 
 <script>
-const POS=["good","great","excellent","amazing","love","perfect","fast","happy","best","awesome","bom","otimo","excelente","perfeito","adorei","rapido","recomendo","maravilhoso","accha","acha hai","badhiya","shandar","bagundi","bavundi","chaala bagundi","nalla irukku","nalla","aramai","chennagide","nannayi","kollam","changla","bhalo","super undi"];
-const NEG=["bad","worst","late","delay","damaged","broken","wrong","refund","never","poor","terrible","ruim","atras","quebrad","defeito","errado","reembolso","demora","pessimo","nao chegou","não chegou","kharab","bura","bekar","ghatiya","nahi aaya","bagoledu","baledu","chetta","raledu","mosam","kevalam","varala","chenagilla","bandilla","vannilla","vait"];
-const TOPICS={"Late / not delivered":["late","delay","not arrived","atras","demora","nao chegou","não chegou","entrega","prazo","nahi aaya","late hai","raledu","inka raledu","varala","innum varala","bandilla","vannilla"],
-"Product quality / damaged":["damaged","broken","quality","quebrad","defeito","danific","nao funciona","não funciona","kharab","bagoledu","baledu","mosam","chenagilla"],
+const POS=["good","great","excellent","amazing","love","perfect","fast","happy","best","awesome","bom","otimo","excelente","perfeito","adorei","rapido","recomendo","maravilhoso","accha","acha hai","badhiya","shandar","bagundi","bavundi","chaala bagundi","nalla irukku","nalla","aramai","chennagide","nannayi","kollam","changla","bhalo","super undi","బాగుంది","చాలా బాగుంది","நல்லா இருக்கு","அருமை","ಚೆನ್ನಾಗಿದೆ","നന്നായി","കൊള്ളാം","अच्छा है","बढ़िया","चांगला","ভালো"];
+const NEG=["bad","worst","late","delay","damaged","broken","wrong","refund","never","poor","terrible","ruim","atras","quebrad","defeito","errado","reembolso","demora","pessimo","nao chegou","não chegou","kharab","bura","bekar","ghatiya","nahi aaya","bagoledu","baledu","chetta","raledu","mosam","kevalam","varala","chenagilla","bandilla","vannilla","vait","బాగోలేదు","రాలేదు","మోసం","வரல","மோசம்","கேவலம்","ಚೆನ್ನಾಗಿಲ್ಲ","ಬಂದಿಲ್ಲ","മോശം","വന്നില്ല","खराब","नहीं आया","बेकार"];
+const TOPICS={"Late / not delivered":["late","delay","not arrived","atras","demora","nao chegou","não chegou","entrega","prazo","nahi aaya","late hai","raledu","inka raledu","varala","innum varala","bandilla","vannilla","రాలేదు","வரல","ಬಂದಿಲ್ಲ","വന്നില്ല","नहीं आया"],
+"Product quality / damaged":["damaged","broken","quality","quebrad","defeito","danific","nao funciona","não funciona","kharab","bagoledu","baledu","mosam","chenagilla","బాగోలేదు","மோசம்","ಚೆನ್ನಾಗಿಲ್ಲ","മോശം","खराब"],
 "Wrong / missing item":["wrong","missing","different","errado","diferente","faltando","incompleto","galat","tappu","thappu","thappana"],
-"Refund / cancellation":["refund","cancel","reembolso","estorno","devolu","paisa wapas","dabbulu vapas","panam thirumba","hana vapas","paisa thirichu"],
+"Refund / cancellation":["refund","cancel","reembolso","estorno","devolu","paisa wapas","dabbulu vapas","panam thirumba","hana vapas","paisa thirichu","డబ్బులు వాపస్","பணம் திரும்ப","ಹಣ ವಾಪಸ್","പൈസ തിരിച്ചു","पैसा वापस"],
 "Price / freight":["price","expensive","freight","frete","caro","preco","preço","mehenga","ekkuva","adhigam","jaasti"],
 "Support / no response":["support","response","atendimento","resposta","contato","jawab nahi","samadhanam ledu","badhil illa","no reply"]};
 function parseCSV(t){const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
@@ -176,12 +176,12 @@ function analyse(records){
    Object.entries(TOPICS).forEach(([k,ws])=>{if(ws.some(w=>t.includes(w)))topicCount[k]++})}
   else neu++;return {...r,label,score:s}});
  const ratings=records.map(r=>r.rating).filter(x=>x);
- const top=Object.entries(topicCount).sort((a,b)=>b[1]-a[1])[0];
+ const ranked=Object.entries(topicCount).sort((a,b)=>b[1]-a[1]);const top=ranked[0];const tied=ranked.filter(([,v])=>top&&v===top[1]&&v>0);
  document.getElementById('results').classList.remove('hidden');
  countUp(document.getElementById('kTotal'),texts.length);countUp(document.getElementById('kPos'),Math.round(pos/texts.length*100),'%');countUp(document.getElementById('kNeg'),Math.round(neg/texts.length*100),'%');
  document.getElementById('kAvg').textContent=ratings.length?(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(2)+' ★':'—';
- document.getElementById('kTop').textContent=top&&top[1]?top[0]:'None found';
- document.getElementById('insight').textContent=top&&top[1]?`Top complaint is "${top[0]}" — ${top[1].toLocaleString()} negative reviews (${Math.round(top[1]/Math.max(neg,1)*100)}% of all negatives). Fix this first for biggest customer impact. Manual reading at 30 seconds per review would take ${(texts.length*30/3600).toFixed(1)} hours; AI finished instantly.`:'No major complaint topic detected in these reviews.';
+ document.getElementById('kTop').textContent=top&&top[1]?(tied.length>1?tied.map(([k])=>k).join(' + '):top[0]):'None found';
+ document.getElementById('insight').textContent=top&&top[1]?(tied.length>1?`Top complaints are tied: ${tied.map(([k])=>'"'+k+'"').join(' and ')} — ${top[1].toLocaleString()} negative reviews each (${Math.round(top[1]/Math.max(neg,1)*100)}% of all negatives). Fix both first for biggest customer impact. One review can count in more than one topic. Manual reading at 30 seconds per review would take ${(texts.length*30/3600).toFixed(1)} hours; AI finished instantly.`:`Top complaint is "${top[0]}" — ${top[1].toLocaleString()} negative reviews (${Math.round(top[1]/Math.max(neg,1)*100)}% of all negatives). Fix this first for biggest customer impact. One review can count in more than one topic. Manual reading at 30 seconds per review would take ${(texts.length*30/3600).toFixed(1)} hours; AI finished instantly.`):'No major complaint topic detected in these reviews.';
  const mx=Math.max(...Object.values(topicCount),1);
  document.getElementById('topics').innerHTML=Object.entries(topicCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
   `<div class="row"><span>${k}</span><div class="track"><div class="fill" style="width:${v/mx*100}%;background:#2F5D50"></div></div><b>${v.toLocaleString()}</b></div>`).join('');
